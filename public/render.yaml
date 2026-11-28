@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: alliance-global-bank
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    autoDeployTrigger: commit
+    previews:
+      generation: automatic
+    envVars:
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
+      - key: VITE_ADMIN_ALERT_EMAIL
+        sync: false
+      - key: VITE_ADMIN_PASSWORD
+        sync: false
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+  # Optional paid cron job for 24/7 alert delivery when no browser is open.
+  # Uncomment and set SUPABASE_EMAIL_WORKER_URL to the full send-email-alert URL.
+  # - type: cron
+  #   name: alliance-email-worker
+  #   runtime: node
+  #   plan: 0.5c-512mb
+  #   schedule: '* * * * *'
+  #   buildCommand: npm ci
+  #   startCommand: npm run email:worker
+  #   envVars:
+  #     - key: SUPABASE_EMAIL_WORKER_URL
+  #       sync: false
