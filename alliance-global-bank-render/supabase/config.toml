@@ -1,0 +1,8 @@
+[functions.send-email-alert]
+# Browsers may trigger processing of already-queued alerts. The function never
+# accepts arbitrary recipients; it only processes persistent email_outbox rows.
+verify_jwt = false
+
+[functions.get-identity-document]
+# Admin password is verified inside the function before a signed URL is issued.
+verify_jwt = false
