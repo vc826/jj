@@ -3,7 +3,7 @@ services:
     name: alliance-global-bank
     runtime: static
     buildCommand: npm ci && npm run build
-    staticPublishPath: ./dist
+    staticPublishPath: dist
     autoDeployTrigger: commit
     previews:
       generation: automatic
